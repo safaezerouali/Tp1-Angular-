@@ -1,0 +1,6 @@
+<h1>{{ title }}</h1>
+<button (click)="rename()">Renommer</button>
+<button [disabled]="!CanDelete">Supprimer</button>
+<button (click)="delete()">Vider</button>
+
+<app-task-list [tasks]="tasks" />
