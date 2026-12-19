@@ -1,1 +1,29 @@
 <h1>Bienvenue </h1>
+<form (ngSubmit)="submit()">
+
+  <label>Email :</label>
+  <input
+    type="email"
+    [value]="email()"
+    (input)="email.set($any($event.target).value)"
+    required
+  />
+
+  <label>Nom :</label>
+  <input
+    type="text"
+    name="nom"
+    [(ngModel)]="nom"
+    required
+  />
+
+  <button type="submit">Envoyer</button>
+
+  <button type="button" (click)="reset()">
+    Réinitialiser
+  </button>
+
+</form>
+
+<!-- <p>Email : {{ email() }}</p>
+<p>Nom : {{ nom }}</p> -->

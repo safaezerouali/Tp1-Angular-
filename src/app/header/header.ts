@@ -1,30 +1,24 @@
 import { Component } from '@angular/core';
-import { Task } from '../task-list/task.model';
-import { TaskList } from '../task-list/task-list';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [TaskList],
   selector: 'app-header',
-  styleUrl: './header.scss',
+  standalone: true,
+  imports: [RouterLink],
   templateUrl: './header.html',
+  styleUrl: './header.scss',
 })
 export class Header {
-  title = 'TaskFlow';
-  CanDelete = false;
-
-  tasks: Task[] = [
-    { id: 1, title: 'Apprendre Angular', dueDate: '2026-11-14' },
-    { id: 2, title: 'Appred', dueDate: '2026-11-15' },
-  ];
+  title = 'TP Angular';
+  canDelete = false;
 
   rename() {
-    this.title = 'Mes tâches';
-    this.CanDelete = true;
+    this.title = 'Mes taches';
+    this.canDelete = true;
   }
 
   delete() {
-    this.title = 'TaskFlow';
-    this.CanDelete = false;
-    this.tasks = [];
+    this.title = '';
+    this.canDelete = false;
   }
 }
